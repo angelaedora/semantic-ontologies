@@ -1,5 +1,5 @@
 # Run from inside this folder.  make validate | make validate-hermit | make venv
-PY ?= python3
+PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 VENV ?= .venv
 
 .PHONY: validate validate-hermit venv
