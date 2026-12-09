@@ -1,0 +1,12 @@
+# Thin local workflow: delegates to the reusable one so other repos can copy the same call.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ontology:
+    uses: ./.github/workflows/ontology-validate.yml
+    with:
+      path: ontology

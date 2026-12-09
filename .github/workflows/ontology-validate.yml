@@ -1,0 +1,56 @@
+# Reusable workflow. Call it from any repo:
+#   jobs:
+#     validate:
+#       uses: angelaedora/semantic-ontologies/.github/workflows/ontology-validate.yml@main
+#       with: { path: ontology }
+name: ontology-validate
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder (in the calling repo) that contains validate.py and requirements.txt
+        type: string
+        default: ontology
+      dir:
+        description: Example folder inside `path` to validate (passed to --dir)
+        type: string
+        default: example
+      python-version:
+        type: string
+        default: "3.12"
+      hermit:
+        description: Also run HermiT (full OWL 2 DL reasoning, needs Java)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+          cache-dependency-path: ${{ inputs.path }}/requirements.txt
+
+      - uses: actions/setup-java@v4
+        if: ${{ inputs.hermit }}
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install pinned dependencies
+        working-directory: ${{ inputs.path }}
+        run: pip install -r requirements.txt
+
+      - name: Validate ontology (parse, lint, reasoner, SHACL, competency questions, links)
+        working-directory: ${{ inputs.path }}
+        env:
+          HERMIT: ${{ inputs.hermit && '--hermit' || '' }}
+        run: python validate.py --dir "${{ inputs.dir }}" $HERMIT -v

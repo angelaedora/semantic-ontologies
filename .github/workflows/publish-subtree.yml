@@ -1,0 +1,18 @@
+# Keeps the `ontology-only` branch equal to the contents of ontology/ at its root,
+# so other repos can `git subtree add/pull` just the portable folder.
+name: publish-subtree
+on:
+  push:
+    branches: [main]
+    paths: ["ontology/**"]
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git subtree split --prefix=ontology -b ontology-only
+      - run: git push --force origin ontology-only
