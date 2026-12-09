@@ -16,7 +16,7 @@ All checked **2026-12-10** unless noted. "Primary" means the authoritative sourc
 - RDF 1.2 Semantics, Candidate Recommendation Draft, 24 Sep 2026. https://www.w3.org/TR/rdf12-semantics/
 - SPARQL 1.2 Query Language, Working Draft, 1 Dec 2026. https://www.w3.org/TR/sparql12-query/
 - SKOS Reference, W3C Recommendation. https://www.w3.org/TR/skos-reference/
-- Basic Formal Ontology (BFO) home page. https://basic-formal-ontology.org/
+- Basic Formal Ontology (BFO) home page (read with a page fetcher; curl got HTTP 500). https://basic-formal-ontology.org/
 - ISO/IEC 21838-2:2021 BFO (summary via Wikipedia; iso.org returned 403 to automated fetch). https://en.wikipedia.org/wiki/Basic_Formal_Ontology
 - gUFO: a lightweight implementation of UFO. https://nemo-ufes.github.io/gufo/
 - DOLCE (Wikipedia; the LOA project page returned a server error when checked). https://en.wikipedia.org/wiki/Descriptive_Ontology_for_Linguistic_and_Cognitive_Engineering
@@ -25,7 +25,7 @@ All checked **2026-12-10** unless noted. "Primary" means the authoritative sourc
 - OBO Foundry principles. https://obofoundry.org/principles/fp-000-summary.html
 - schema.org. https://schema.org/
 - Apache Ossie (incubating), home page. https://ossie.apache.org/
-- Apache Ossie (Incubating): the new name for Open Semantic Interchange, Snowflake blog, 8 Jul 2026. https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/
+- Apache Ossie (Incubating): the new name for Open Semantic Interchange, Snowflake blog, 8 Jul 2026 (curl got 403; read through search results). https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/
 - From Alliance to Apache: the next chapter for open semantics, Salesforce, 20 Aug 2026. https://www.salesforce.com/blog/alliance-to-apache-next-chapter-for-open-semantics/
 - Ossie converters (includes NVIDIA converter). https://github.com/apache/ossie-converters
 
@@ -53,7 +53,7 @@ All checked **2026-12-10** unless noted. "Primary" means the authoritative sourc
 - Palantir MCP overview. Primary. https://palantir.com/docs/foundry/palantir-mcp/overview/
 - Palantir, Ontology MCP sample architecture. https://palantir.com/docs/foundry/ontology-mcp/sample-architecture/
 - Microsoft Learn, What is ontology (preview) in Fabric IQ. Primary. https://learn.microsoft.com/en-us/fabric/iq/ontology/overview
-- Microsoft Fabric blog, Introducing Fabric IQ (19 Nov 2025). https://blog.fabric.microsoft.com/en-us/blog/introducing-fabric-iq-the-semantic-foundation-for-enterprise-ai
+- Microsoft Fabric blog, Introducing Fabric IQ (19 Nov 2025; curl got 403, read through search results). https://blog.fabric.microsoft.com/en-us/blog/introducing-fabric-iq-the-semantic-foundation-for-enterprise-ai
 
 ## Agent and knowledge-graph tooling
 
