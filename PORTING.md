@@ -99,6 +99,15 @@ Any CI works: `cd ontology && pip install -r requirements.txt && python validate
 
 Re-run Option B with `--force` into a scratch folder and diff, or use Option C. Your domain files (`example/`) are yours; upstream changes are mostly `validate.py`, `requirements.txt` and `docs/`.
 
-## Verified
+## Verified (2026-12-10)
 
-The "copy into a scratch repo and validate" path is tested at each change of this kit; see the repo's README for the latest result.
+Each route below was run in a scratch repo on a clean checkout, and `python validate.py` ended with `OK: all gates passed`:
+
+| Route | Result |
+| --- | --- |
+| Clone and copy, folder renamed to `knowledge/` | passed |
+| `npx degit angelaedora/semantic-ontologies/ontology ontology` | passed |
+| `gh api .../tarball/main \| tar ...` | passed |
+| `git subtree add --prefix=docs-ontology ... ontology-only --squash` | passed |
+
+The reusable workflow runs green from this repo's own `ci.yml` (including HermiT with Java 17). I did not test calling it from a different repository.
